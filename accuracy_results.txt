@@ -1,0 +1,4 @@
+=== Model Accuracy Results ===
+L1 Distance: 0.318152
+KL Divergence: 0.194934
+Dataset size: 4000000 samples

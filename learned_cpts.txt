@@ -1,0 +1,68 @@
+
+=== IsSummer (ID: 0) ===
+Root node (no parents)
+  P(IsSummer=true) = 0.249906
+
+=== HasFlu (ID: 1) ===
+Root node (no parents)
+  P(HasFlu=true) = 0.039975
+
+=== HasFoodPoisoning (ID: 2) ===
+Root node (no parents)
+  P(HasFoodPoisoning=true) = 0.100097
+
+=== HasHayFever (ID: 3) ===
+Parents: IsSummer
+  P(HasHayFever=true | IsSummer=False) = 0.199815
+  P(HasHayFever=true | IsSummer=True) = 0.200922
+
+=== HasPneumonia (ID: 4) ===
+Root node (no parents)
+  P(HasPneumonia=true) = 0.019975
+
+=== HasRespiratoryProblems (ID: 5) ===
+Parents: HasFlu, HasPneumonia, HasHayFever
+  P(HasRespiratoryProblems=true | HasFlu=False, HasPneumonia=False, HasHayFever=False) = 0.010139
+  P(HasRespiratoryProblems=true | HasFlu=False, HasPneumonia=False, HasHayFever=True) = 0.399061
+  P(HasRespiratoryProblems=true | HasFlu=False, HasPneumonia=True, HasHayFever=False) = 0.750793
+  P(HasRespiratoryProblems=true | HasFlu=False, HasPneumonia=True, HasHayFever=True) = 0.801938
+  P(HasRespiratoryProblems=true | HasFlu=True, HasPneumonia=False, HasHayFever=False) = 0.499578
+  P(HasRespiratoryProblems=true | HasFlu=True, HasPneumonia=False, HasHayFever=True) = 0.599545
+  P(HasRespiratoryProblems=true | HasFlu=True, HasPneumonia=True, HasHayFever=False) = 0.852928
+  P(HasRespiratoryProblems=true | HasFlu=True, HasPneumonia=True, HasHayFever=True) = 0.989599
+
+=== HasGastricProblems (ID: 6) ===
+Parents: HasFoodPoisoning
+  P(HasGastricProblems=true | HasFoodPoisoning=False) = 0.035598
+  P(HasGastricProblems=true | HasFoodPoisoning=True) = 0.309958
+
+=== HasRash (ID: 7) ===
+Parents: HasHayFever
+  P(HasRash=true | HasHayFever=False) = 0.199932
+  P(HasRash=true | HasHayFever=True) = 0.199628
+
+=== Coughs (ID: 8) ===
+Parents: HasRespiratoryProblems
+  P(Coughs=true | HasRespiratoryProblems=False) = 0.100041
+  P(Coughs=true | HasRespiratoryProblems=True) = 0.749418
+
+=== IsFatigued (ID: 9) ===
+Parents: HasFlu, HasPneumonia, HasHayFever
+  P(IsFatigued=true | HasFlu=False, HasPneumonia=False, HasHayFever=False) = 0.135853
+  P(IsFatigued=true | HasFlu=False, HasPneumonia=False, HasHayFever=True) = 0.322432
+  P(IsFatigued=true | HasFlu=False, HasPneumonia=True, HasHayFever=False) = 0.788017
+  P(IsFatigued=true | HasFlu=False, HasPneumonia=True, HasHayFever=True) = 0.800000
+  P(IsFatigued=true | HasFlu=True, HasPneumonia=False, HasHayFever=False) = 0.372334
+  P(IsFatigued=true | HasFlu=True, HasPneumonia=False, HasHayFever=True) = 0.420012
+  P(IsFatigued=true | HasFlu=True, HasPneumonia=True, HasHayFever=False) = 0.807452
+  P(IsFatigued=true | HasFlu=True, HasPneumonia=True, HasHayFever=True) = 0.835067
+
+=== Vomits (ID: 10) ===
+Parents: HasGastricProblems
+  P(Vomits=true | HasGastricProblems=False) = 0.049938
+  P(Vomits=true | HasGastricProblems=True) = 0.799050
+
+=== HasFever (ID: 11) ===
+Parents: HasRespiratoryProblems
+  P(HasFever=true | HasRespiratoryProblems=False) = 0.037463
+  P(HasFever=true | HasRespiratoryProblems=True) = 0.151671
